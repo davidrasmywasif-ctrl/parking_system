@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة متابعة الجراج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M9 27V16.8C9 14.1 11.1 12 13.8 12h12.4c2.7 0 4.8 2.1 4.8 4.8V27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M7 27h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13 22h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="14" cy="29" r="2.4" fill="currentColor"/>
+          <circle cx="26" cy="29" r="2.4" fill="currentColor"/>
+        </svg>
+      </span>
+      <div>
+        <h1>لوحة متابعة الجراج</h1>
+        <p class="sub">متابعة الدخول والخروج والسعة الحالية</p>
+      </div>
+    </div>
+
+    <div class="conn-status" id="connStatus">
+      <span class="dot"></span>
+      <span id="connText">جاري الاتصال...</span>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">الحالة الحالية</span>
+        <div class="status-line">
+          <span class="sign-status" id="signStatus">--</span>
+          <span class="status-note">حسب آخر قراءة من النظام</span>
+        </div>
+      </div>
+
+      <div class="count-board">
+        <span class="count-label">السيارات داخل الجراج</span>
+        <div class="count-value">
+          <span class="sign-digits" id="countDigits">00</span>
+          <span class="sign-capacity">/ {{ capacity }}</span>
+        </div>
+      </div>
+
+      <div class="barrier" aria-hidden="true">
+        <div class="barrier-track"></div>
+        <div class="barrier-post"></div>
+        <div class="barrier-arm" id="barrierArm"></div>
+      </div>
+    </section>
+
+    <section class="cards-grid" aria-label="مؤشرات الجراج">
+      <div class="card card--gauge">
+        <span class="card-label">نسبة الإشغال</span>
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="gauge-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span class="gauge-value" id="occupancyValue">0%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-label">العدد الحالي</span>
+        <span class="card-value" id="countValue">0</span>
+        <span class="card-hint">من إجمالي {{ capacity }} أماكن</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">آخر دخول</span>
+        <span class="card-value mono" id="lastEntry">--</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">آخر خروج</span>
+        <span class="card-value mono" id="lastExit">--</span>
+      </div>
+
+      <div class="card">
+        <span class="card-label">آخر تحديث</span>
+        <span class="card-value mono" id="lastUpdate">--</span>
+      </div>
+    </section>
+
+    <section class="log-panel">
+      <div class="log-header">
+        <div>
+          <span class="eyebrow">الحركة اليومية</span>
+          <h2>سجل الدخول والخروج</h2>
+        </div>
+        <div class="sim-buttons" title="لتجربة الموقع بدون أردوينو متصل">
+          <button class="sim-btn sim-btn--entry" onclick="simulate('entry')" type="button">تسجيل دخول</button>
+          <button class="sim-btn sim-btn--exit" onclick="simulate('exit')" type="button">تسجيل خروج</button>
+        </div>
+      </div>
+
+      <div class="log-list" id="logList">
+        <p class="log-empty">لا توجد بيانات حتى الآن</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>يتم تحديث البيانات تلقائيا كل ثانيتين</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
